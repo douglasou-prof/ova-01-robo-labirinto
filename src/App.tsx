@@ -500,7 +500,7 @@ export default function App() {
                   className={`flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-2 text-left text-[11px] font-extrabold leading-tight transition hover:-translate-y-0.5 hover:shadow ${meta.color}`}
                 >
                   <Icon size={14} className="shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 truncate">{meta.label}</span>
+                  <span className="whitespace-nowrap">{meta.label}</span>
                 </button>
               )
             })}

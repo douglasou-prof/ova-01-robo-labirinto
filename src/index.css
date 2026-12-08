@@ -46,12 +46,12 @@
 }
 
 .maze-grid {
-  --cell: 2.25rem;
+  --cell: 2.5rem;
   grid-template-columns: repeat(var(--cols), var(--cell));
 }
 
 @media (min-width: 640px) {
   .maze-grid {
-    --cell: 2.5rem;
+    --cell: 2.75rem;
   }
 }
