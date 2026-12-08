@@ -38,7 +38,7 @@ export const ovaConfig: OvaConfig = {
     "Aplicar estruturas condicionais simples na resolução de problemas.",
     "Desenvolver o raciocínio algorítmico por meio de depuração e testes.",
   ],
-  publico: 'Estudantes de 14 a 17 anos (Ensino Médio Técnico)',
+  publico: 'Estudantes dos cursos de informática',
   categoria: 'Produção Didático-Tecnológica / Objeto Virtual de Aprendizagem (OVA)',
   autor: {
     nome: "Douglas Barbosa Sousa",
