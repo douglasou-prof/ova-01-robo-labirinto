@@ -44,3 +44,14 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+.maze-grid {
+  --cell: 2.25rem;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+}
+
+@media (min-width: 640px) {
+  .maze-grid {
+    --cell: 2.5rem;
+  }
+}

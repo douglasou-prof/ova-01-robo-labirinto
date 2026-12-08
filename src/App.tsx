@@ -171,10 +171,10 @@ function countBlocks(program: Block[]): number {
 
 const BLOCK_META: Record<BlockType, { label: string; color: string; icon: typeof ArrowUp }> = {
   avancar: { label: 'Avançar', color: 'bg-sky-100 text-sky-800 border-sky-300', icon: ArrowUp },
-  esq: { label: 'Virar à esquerda', color: 'bg-violet-100 text-violet-800 border-violet-300', icon: CornerUpLeft },
-  dir: { label: 'Virar à direita', color: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300', icon: CornerUpRight },
+  esq: { label: 'Esquerda', color: 'bg-violet-100 text-violet-800 border-violet-300', icon: CornerUpLeft },
+  dir: { label: 'Direita', color: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300', icon: CornerUpRight },
   repetir: { label: 'Repetir', color: 'bg-amber-100 text-amber-900 border-amber-300', icon: Repeat },
-  se: { label: 'Se parede à frente', color: 'bg-emerald-100 text-emerald-900 border-emerald-300', icon: ShieldQuestion },
+  se: { label: 'Se parede', color: 'bg-emerald-100 text-emerald-900 border-emerald-300', icon: ShieldQuestion },
 }
 
 function newBlock(type: BlockType): Block {
@@ -417,8 +417,8 @@ export default function App() {
 
           <div className="overflow-x-auto rounded-2xl bg-slate-900 p-3">
             <div
-              className="mx-auto grid w-max gap-1"
-              style={{ gridTemplateColumns: `repeat(${phase.maze[0].length}, minmax(0, 1fr))` }}
+              className="maze-grid mx-auto grid w-max gap-1"
+              style={{ '--cols': phase.maze[0].length } as React.CSSProperties}
             >
               {phase.maze.flatMap((row, r) =>
                 row.split('').map((cell, c) => {
@@ -497,10 +497,10 @@ export default function App() {
                   draggable
                   onDragStart={(event) => event.dataTransfer.setData('text/ova-block', type)}
                   onClick={() => setProgram((current) => [...current, newBlock(type)])}
-                  className={`flex items-center gap-1.5 rounded-lg border px-2 py-2 text-left text-[11px] font-extrabold transition hover:-translate-y-0.5 hover:shadow ${meta.color}`}
+                  className={`flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-2 text-left text-[11px] font-extrabold leading-tight transition hover:-translate-y-0.5 hover:shadow ${meta.color}`}
                 >
-                  <Icon size={14} aria-hidden="true" />
-                  {meta.label}
+                  <Icon size={14} className="shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 truncate">{meta.label}</span>
                 </button>
               )
             })}
